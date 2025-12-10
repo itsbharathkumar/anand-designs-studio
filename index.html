@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ANAND DESIGNS — Premium Creative Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f2;
+  --panel:#ffffff;
+  --text:#111;
+  --accent:#8b0000;
+  --gold:#d9a441;
+  --muted:#666;
+  --glass: rgba(0,0,0,0.04);
+  --border-glow: rgba(217,164,65,0.12);
+}
+[data-theme='dark']{
+  --bg:#000;
+  --panel:#0b0b0b;
+  --text:#fff;
+  --accent:#ff3b3b;
+  --gold:#ffd166;
+  --muted:#bdbdbd;
+  --glass: rgba(255,255,255,0.04);
+  --border-glow: rgba(255,60,60,0.06);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background .35s,color .35s;
+  position:relative;
+}
+
+/* Animated decorative border (rotating gradient) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:4px;
+  border-radius:18px;
+  padding:3px;
+  background: conic-gradient(from 0deg, rgba(217,164,65,0.18), rgba(139,0,0,0.18), rgba(217,164,65,0.18));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events:none;
+  z-index:999;
+  filter:blur(8px);
+  animation:rotateBorder 12s linear infinite;
+}
+@keyframes rotateBorder{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* gentle inner glow */
+body::after{
+  content:"";
+  position:fixed;inset:0;border-radius:18px;pointer-events:none;
+  box-shadow:inset 0 40px 120px var(--border-glow);
+  z-index:998;
+}
+
+/* container */
+.container{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:10}
+
+/* header */
+.header{position:fixed;top:10px;left:10px;right:10px;z-index:1100;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,0.85),transparent);backdrop-filter:blur(6px);border-radius:12px;display:block}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#b22222);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(139,0,0,0.12)}
+.brand-text h1{font-size:18px}
+.brand-text span{font-size:12px;color:var(--muted)}
+.nav{display:flex;gap:16px;align-items:center}
+.nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;transition:transform .15s, background .2s}
+.nav a:hover{transform:translateY(-3px);background:var(--glass)}
+.controls{display:flex;gap:10px;align-items:center}
+.ctrl{background:var(--panel);border-radius:10px;padding:8px 10px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.ctrl:active{transform:scale(.98)}
+.footer-band{height:64px;background:linear-gradient(90deg,var(--accent),#b22222);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+/* hero */
+.hero{padding-top:100px;padding-bottom:40px}
+.hero-flex{display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;padding:26px 0}
+.hero-left{flex:1 1 420px;min-width:280px}
+.hero-right{flex:1 1 420px;min-width:280px;display:flex;align-items:center;justify-content:center}
+.hero-right img{
+  width:100%;
+  max-width:100%;
+  height:auto;            /* allow natural height */
+  border-radius:18px;
+  box-shadow:0 18px 50px rgba(0,0,0,0.12);
+  object-fit:contain;     /* keep full image visible */
+  transform:translateY(0);
+  transition:transform .6s,box-shadow .4s;
+}
+.hero-right img:hover{transform:translateY(-8px) rotate(-1deg); box-shadow:0 30px 80px rgba(0,0,0,0.22)}
+.hero-heading{font-size:44px;line-height:1.05;margin:0 0 12px;color:var(--accent);font-weight:900;text-shadow:2px 2px 6px rgba(0,0,0,0.12)}
+.hero-sub{color:var(--muted);font-size:18px;margin-bottom:16px;max-width:720px}
+
+/* CTA */
+.cta{display:flex;gap:12px}
+.btn{padding:12px 18px;border-radius:12px;border:none;font-weight:800;cursor:pointer}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#b22222);color:#fff;box-shadow:0 10px 30px rgba(139,0,0,0.12)}
+.btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
+
+/* sections */
+.section{padding:48px 0}
+.section-title{font-size:26px;font-weight:900;margin-bottom:12px;color:var(--accent)}
+/* grid: columns fixed but thumbs keep natural aspect by making images width:100% and height:auto */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+.thumb{width:100%;height:auto;border-radius:12px;border:6px solid rgba(217,164,65,0.06);box-shadow:0 8px 28px rgba(0,0,0,0.06);cursor:pointer;transition:transform .35s,filter .35s}
+.thumb img{display:block;width:100%;height:auto;border-radius:6px;object-fit:contain}
+.thumb:hover{transform:translateY(-8px) scale(1.02);filter:brightness(1.02) saturate(1.05)}
+
+/* small note */
+.small-note{color:var(--muted);font-size:14px;margin-top:10px}
+
+/* contact */
+.contact-box{background:var(--panel);padding:20px;border-radius:12px;border-left:6px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,0.05)}
+
+/* floating whatsapp button */
+#floatWA{
+  position:fixed;right:22px;bottom:22px;width:64px;height:64px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1202;
+  box-shadow:0 12px 30px rgba(37,211,102,0.18);transition:transform .18s,box-shadow .18s;
+}
+#floatWA:hover{transform:scale(1.08);box-shadow:0 18px 46px rgba(37,211,102,0.26)}
+#floatWA .pulse{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 rgba(37,211,102,0.32);animation:pulseWA 2s infinite}
+@keyframes pulseWA{0%{transform:scale(0.9);opacity:0.6}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.8);opacity:0}}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:1600;opacity:0;pointer-events:none;transition:opacity .2s}
+.lightbox.show{opacity:1;pointer-events:auto}
+.lightbox img{max-width:94%;max-height:86%;border-radius:8px}
+.lb-close{position:absolute;top:18px;right:20px;color:#fff;font-size:28px;cursor:pointer}
+
+/* responsive */
+@media(max-width:900px){
+  .nav{display:none}
+  .hero-heading{font-size:32px;text-align:center}
+  .hero-sub{text-align:center}
+  .hero-left{order:2}
+  .hero-right{order:1}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .header{left:8px;right:8px;top:8px}
+}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- decorative motif under content -->
+<div aria-hidden="true" style="position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;opacity:0.06;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22><g fill=%22none%22 stroke=%22%238b0000%22 stroke-width=%222%22><circle cx=%22150%22 cy=%2290%22 r=%2248%22 opacity=%220.05%22/><path d=%22M60 220c40-30 140-30 200 0%22 opacity=%220.03%22/></g></svg>');"></div>
+
+<header class="header" role="banner">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="logo">AD</div>
+      <div class="brand-text">
+        <h1 id="brandTitle">ANAND DESIGNS</h1>
+        <div id="brandSubtitle">Premium Creative Studio</div>
+      </div>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="Main">
+      <a id="navHome" href="#home">Home</a>
+      <a id="navPortfolio" href="#portfolio">Portfolio</a>
+      <a id="navContact" href="#contact">Contact</a>
+    </nav>
+
+    <div class="controls" aria-hidden="false">
+      <div class="ctrl" id="langToggle" title="Toggle language">EN</div>
+      <div class="ctrl" id="themeToggle" title="Toggle theme">☀️</div>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="mainContent">
+
+  <!-- HERO -->
+  <section id="home" class="hero" aria-label="Home">
+    <div class="hero-flex">
+
+      <div class="hero-left">
+        <h1 class="hero-heading" id="heroHeading">High-Impact Designs for Political & Corporate Needs</h1>
+        <p class="hero-sub" id="heroSub">Posters, banners, flyers, social media creatives, ID cards—crafted with powerful visuals and premium finishing. Fast turnaround for campaigns and events.</p>
+
+        <div class="cta">
+          <button class="btn btn-primary" id="whBtn">Contact on WhatsApp</button>
+          <button class="btn btn-ghost" id="viewPortfolioBtn" onclick="scrollToSection('portfolio')">View Portfolio</button>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="false">
+        <!-- Put your hero image as images/hero.jpg -->
+        <img id="heroImg" src="images/hero.jpg.jpg" alt="Anand Designs hero collage" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="section" aria-label="Portfolio">
+    <h2 class="section-title" id="portfolioTitle">Portfolio — Newspaper Posters (press)</h2>
+
+    <div class="grid">
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.10.26_2ce46a91.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.10.26_2ce46a91.jpg" alt="newspaper1"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.10.26_afd1a40e.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.10.26_afd1a40e.jpg" alt="newspaper2"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.10.26_d658901a.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.10.26_d658901a.jpg" alt="newspaper3"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.10.27_2086ddfe.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.10.27_2086ddfe.jpg" alt="newspaper4"></div>
+    </div>
+
+    <hr style="margin:24px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+    <h3 class="section-title">Political Posters — Campaign & Samples</h3>
+    <div class="grid" style="margin-bottom:10px">
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.07.45_8da0e579.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.07.45_8da0e579.jpg" alt="pol1"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.08.13_f929d010.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.08.13_f929d010.jpg" alt="pol2"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.08.27_4bc23680.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.08.27_4bc23680.jpg" alt="pol3"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.08.35_a26fb29b.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.08.35_a26fb29b.jpg" alt="pol4"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.08.50_30d861bc.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.08.50_30d861bc.jpg" alt="pol5"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.09.39_9a403a73.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.09.39_9a403a73.jpg" alt="pol6"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.09.50_b61912b0.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.09.50_b61912b0.jpg" alt="pol7"></div>
+    </div>
+
+    <hr style="margin:24px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+    <h3 class="section-title">Festival Posters & Greetings</h3>
+    <div class="grid">
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.15.31_b79f4c54.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.15.31_b79f4c54.jpg" alt="fest1"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.18.14_821d07ea.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.18.14_821d07ea.jpg" alt="fest2"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.18.51_976e88e3.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.18.51_976e88e3.jpg" alt="fest3"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.18.51_493fd4b5.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.18.51_493fd4b5.jpg" alt="fest4"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2020.09.39_9cf8395b.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2020.09.39_9cf8395b.jpg" alt="fest5"></div>
+    </div>
+
+    <hr style="margin:24px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+    <h3 class="section-title">Logos & Emblems</h3>
+    <div class="grid">
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.00.04_6a2cb4d3.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.00.04_6a2cb4d3.jpg" alt="logo1"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.00.04_8cf6a48b.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.00.04_8cf6a48b.jpg" alt="logo2"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.00.04_a15d3381.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.00.04_a15d3381.jpg" alt="logo3"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.00.04_ba4208ab.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.00.04_ba4208ab.jpg" alt="logo4"></div>
+    </div>
+
+    <hr style="margin:24px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+    <h3 class="section-title">ID Cards & Certificates</h3>
+    <div class="grid">
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.02.11_9baf8b5c.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.02.11_9baf8b5c.jpg" alt="id1"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.02.58_48679a79.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.02.58_48679a79.jpg" alt="cert1"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.02.58_59636b04.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.02.58_59636b04.jpg" alt="cert2"></div>
+    </div>
+
+    <hr style="margin:24px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+    <h3 class="section-title">College Symposium & Event Posters</h3>
+    <div class="grid">
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.03.28_334385b0.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.03.28_334385b0.jpg" alt="symp1"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.05.15_d7f15c18.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.05.15_d7f15c18.jpg" alt="event1"></div>
+    </div>
+
+    <hr style="margin:24px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+    <h3 class="section-title">Branding Posters — Corporate & Small Business</h3>
+    <div class="grid">
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.09.54_7df0ac09.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.09.54_7df0ac09.jpg" alt="brand1"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.09.54_396939ac.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.09.54_396939ac.jpg" alt="brand2"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.09.55_a1df1be4.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.09.55_a1df1be4.jpg" alt="brand3"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.09.55_d3da8079.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.09.55_d3da8079.jpg" alt="brand4"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.09.56_21848c92.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.09.56_21848c92.jpg" alt="brand5"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.09.57_7a8d8b0e.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.09.57_7a8d8b0e.jpg" alt="brand6"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.09.57_9c508444.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.09.57_9c508444.jpg" alt="brand7"></div>
+      <div class="thumb"><img src="images/WhatsApp%20Image%202025-12-10%20at%2022.09.57_f5c7b4d1.jpg" data-full="images/WhatsApp%20Image%202025-12-10%20at%2022.09.57_f5c7b4d1.jpg" alt="brand8"></div>
+    </div>
+
+    <p class="small-note">for any enquiry contact us</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-label="Contact">
+    <h2 class="section-title" id="contactTitle">Contact</h2>
+
+    <div class="contact-box" id="contactBox">
+      <p><strong id="lblEmail">Email:</strong> <span id="valEmail">ananddesigns@gmail.com</span></p>
+      <p><strong id="lblPhone">Phone / WhatsApp:</strong> <span id="valPhone">+91 96264 34799</span></p>
+      <p class="small-note" id="smallNote">Contact me for any queries</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- floating WhatsApp -->
+<div id="floatWA" role="button" aria-label="Chat on WhatsApp">
+  <div class="pulse" aria-hidden="true"></div>
+  <div style="position:relative;z-index:2;font-size:22px;pointer-events:none">💬</div>
+</div>
+
+<div class="footer-band" style="margin-top:10px;">ANAND DESIGNS — Trusted since 2021</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <div class="lb-close" id="lbClose">✕</div>
+  <img id="lbImg" src="" alt="preview" />
+</div>
+
+<script>
+/* TRANSLATIONS (EN / TA) */
+const TRANSLATIONS = {
+  en: {
+    brandTitle:'ANAND DESIGNS',
+    brandSubtitle:'Premium Creative Studio',
+    nav:{home:'Home', portfolio:'Portfolio', contact:'Contact'},
+    heroHeading:'High-Impact Designs for Political & Corporate Needs',
+    heroSub:'Posters, banners, flyers, social media creatives, ID cards—crafted with powerful visuals and premium finishing. Fast turnaround for campaigns and events.',
+    btnWhatsApp:'Contact on WhatsApp',
+    btnPortfolio:'View Portfolio',
+    portfolioTitle:'Portfolio — Newspaper Posters (press)',
+    contactTitle:'Contact',
+    lblEmail:'Email:',
+    valEmail:'ananddesigns@gmail.com',
+    lblPhone:'Phone / WhatsApp:',
+    valPhone:'+91 96264 34799',
+    smallNote: 'Contact me for any queries',
+    smallFooter: 'For any enquiry contact us'
+  },
+  ta: {
+    brandTitle:'அனந்த் டிசைன்ஸ்',
+    brandSubtitle:'ப்ரீமியம் கிராஃபிக் ஸ்டுடியோ',
+    nav:{home:'முகப்பு', portfolio:'போர்ட்ஃபோலியோ', contact:'தொடர்பு'},
+    heroHeading:'அரசியல் மற்றும் கார்ப்பரேட் தேவைகளைத் துரிதமாக மீண்டும் நிரப்பும் உயர் தாக்கம் கொண்ட வடிவமைப்புகள்',
+    heroSub:'போஸ்டர்கள், பேனர்கள், பிளையர்கள், சமூக ஊடக கிரியேட்டிவ்ஸ், ஐடி கார்டுகள்—சக்திவாய்ந்த காட்சிகளுடன் சிறப்பான முடிப்பு. கம்பெய்ன் மற்றும் நிகழ்வுகளுக்கு விரைவு திருப்பம்.',
+    btnWhatsApp:'வாட்ஸ்அப்பில் தொடர்பு',
+    btnPortfolio:'போர்ட்ஃபோலியோ பார்க்க',
+    portfolioTitle:'போர்ட்ஃபோலியோ — செய்தித்தாள் போஸ்டர்கள்',
+    contactTitle:'தொடர்பு',
+    lblEmail:'மின்னஞ்சல்:',
+    valEmail:'ananddesigns@gmail.com',
+    lblPhone:'தொலைபேசி / வாட்ஸ்அப்:',
+    valPhone:'+91 96264 34799',
+    smallNote: 'ஏதேனும் கேள்விகள் இருந்தால் தொடர்பு கொள்க',
+    smallFooter: 'விசாரணைக்காக எங்களை அணுகவும்'
+  }
+};
+
+function applyLang(lang){
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  document.getElementById('brandTitle').innerText = t.brandTitle;
+  document.getElementById('brandSubtitle').innerText = t.brandSubtitle;
+  document.getElementById('navHome').innerText = t.nav.home;
+  document.getElementById('navPortfolio').innerText = t.nav.portfolio;
+  document.getElementById('navContact').innerText = t.nav.contact;
+  document.getElementById('heroHeading').innerText = t.heroHeading;
+  document.getElementById('heroSub').innerText = t.heroSub;
+  document.getElementById('whBtn').innerText = t.btnWhatsApp;
+  document.getElementById('viewPortfolioBtn').innerText = t.btnPortfolio;
+  document.getElementById('portfolioTitle').innerText = t.portfolioTitle;
+  document.getElementById('contactTitle').innerText = t.contactTitle;
+  document.getElementById('lblEmail').innerText = t.lblEmail;
+  document.getElementById('valEmail').innerText = t.valEmail;
+  document.getElementById('lblPhone').innerText = t.lblPhone;
+  document.getElementById('valPhone').innerText = t.valPhone;
+  document.getElementById('smallNote').innerText = t.smallNote;
+  document.querySelectorAll('.small-note').forEach(el=>el.innerText = t.smallFooter);
+  document.getElementById('langToggle').innerText = (lang === 'en') ? 'EN' : 'TA';
+  localStorage.setItem('siteLang', lang);
+}
+
+function initLang(){
+  const saved = localStorage.getItem('siteLang') || 'en';
+  applyLang(saved);
+  document.getElementById('langToggle').onclick = () => {
+    const next = (localStorage.getItem('siteLang') || 'en') === 'en' ? 'ta' : 'en';
+    applyLang(next);
+  };
+}
+
+/* LIGHTBOX */
+function initLightbox(){
+  document.querySelectorAll('.thumb img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      const src = img.dataset.full || img.src;
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lbImg').src = src;
+      lb.classList.add('show');
+      lb.setAttribute('aria-hidden','false');
+    });
+  });
+  document.getElementById('lbClose').onclick = ()=>{ closeLB(); };
+  document.getElementById('lightbox').addEventListener('click', e=>{
+    if(e.target.id === 'lightbox') closeLB();
+  });
+}
+function closeLB(){
+  const lb = document.getElementById('lightbox');
+  lb.classList.remove('show');
+  lb.setAttribute('aria-hidden','true');
+  document.getElementById('lbImg').src = '';
+}
+
+/* THEME TOGGLE */
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', ()=>{
+  const root = document.body;
+  const current = root.getAttribute('data-theme');
+  if(current === 'light'){
+    root.setAttribute('data-theme','dark');
+    themeToggle.innerText = '🌙';
+  } else {
+    root.setAttribute('data-theme','light');
+    themeToggle.innerText = '☀️';
+  }
+});
+
+/* floating WA button actions */
+function openWA(){
+  window.open('https://wa.me/919626434799','_blank');
+}
+document.getElementById('floatWA').addEventListener('click', openWA);
+document.getElementById('whBtn').addEventListener('click', openWA);
+
+/* NAV smooth scrolling */
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('navHome').addEventListener('click', e=>{e.preventDefault();scrollToSection('home')});
+document.getElementById('navPortfolio').addEventListener('click', e=>{e.preventDefault();scrollToSection('portfolio')});
+document.getElementById('navContact').addEventListener('click', e=>{e.preventDefault();scrollToSection('contact')});
+document.getElementById('viewPortfolioBtn').addEventListener('click', ()=>scrollToSection('portfolio'));
+
+/* reveal on scroll */
+function reveal(){
+  document.querySelectorAll('.hero-heading,.hero-sub,.thumb,.section-title,.contact-box').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight - 80){
+      el.style.opacity = 1;
+      el.style.transform = 'translateY(0)';
+    } else {
+      el.style.opacity = '';
+      el.style.transform = '';
+    }
+  });
+}
+
+/* init */
+window.addEventListener('load', ()=>{
+  initLang();
+  initLightbox();
+  reveal();
+});
+window.addEventListener('scroll', reveal);
+window.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeLB(); });
+</script>
+</body>
+</html>
